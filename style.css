@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- FASES DO SITE --- */
+.stage {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 20;
+}
+
+.stage-background {
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.2; 
+    visibility: visible;
+    transition: opacity 0.8s ease, z-index 0.8s ease;
+}
+
+/* --- O ENVELOPE --- */
+.envelope-wrapper {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.envelope-wrapper:active {
+    transform: scale(0.95);
+}
+
+.envelope {
+    width: 150px;
+    height: 100px;
+    background-color: #cc2b2b;
+    position: relative;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(204, 43, 43, 0.4);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-top: 50px solid #a81d1d;
+    transition: transform 0.5s;
+    transform-origin: top;
+    z-index: 2;
+}
+
+.letter {
+    font-size: 3rem;
+    opacity: 0;
+    transition: opacity 0.5s, transform 0.5s;
+    transform: translateY(20px);
+    z-index: 1;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    opacity: 1;
+    transform: translateY(-40px);
+}
+
+.instruction {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    color: #aaaaaa;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* --- TEXTOS E BOTÕES PRINCIPAIS --- */
+.title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    max-width: 90%;
+    z-index: 25;
+    position: relative;
+}
+
+.buttons-container {
+    position: relative;
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 25;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+#btn-yes, #btn-confirm {
+    background-color: #016f1b;
+    color: white;
+    box-shadow: 0 5px 15px rgba(43, 122, 204, 0.4);
+    z-index: 20;
+    margin-top: 10px; /* Dá um espacinho extra antes do botão Confirmar */
+}
+
+#btn-yes:active, #btn-confirm:active {
+    transform: scale(0.95);
+}
+
+#btn-no {
+    background-color: #940000;
+    color: white;
+    z-index: 30; 
+}
+
+/* --- SELEÇÃO DE DIA E HORA (FASE 3) --- */
+.day-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    width: 100%;
+    align-items: center;
+    z-index: 25;
+    position: relative;
+}
+
+.time-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colunas */
+    gap: 12px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 280px;
+    z-index: 25;
+    position: relative;
+}
+
+.day-btn, .time-btn {
+    background-color: transparent;
+    border: 2px solid #2b7acc;
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 15px;
+}
+
+.day-btn {
+    padding: 12px 20px;
+    width: 100%;
+    max-width: 280px;
+}
+
+.time-btn {
+    padding: 12px;
+    width: 100%;
+}
+
+.day-btn.active-day, .time-btn.active-time {
+    background-color: #2b7acc;
+    box-shadow: 0 5px 15px rgba(43, 122, 204, 0.4);
+    transform: scale(1.05);
+}
+
+/* --- ABELHA ANIMADA --- */
+#bee {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 1000;
+    pointer-events: none;
+    animation: fly 12s infinite linear;
+}
+
+@keyframes fly {
+    0% { top: 10%; left: -10%; transform: scaleX(1); }
+    25% { top: 30%; left: 110%; transform: scaleX(1); }
+    26% { transform: scaleX(-1); }
+    50% { top: 70%; left: -10%; transform: scaleX(-1); }
+    51% { transform: scaleX(1); }
+    75% { top: 80%; left: 110%; transform: scaleX(1); }
+    76% { transform: scaleX(-1); }
+    100% { top: 10%; left: -10%; transform: scaleX(-1); }
+}
+
+/* --- FLORES ANIMADAS --- */
+#flowers-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.flower {
+    position: absolute;
+    font-size: 1.5rem;
+    bottom: -50px;
+    animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+    }
+}

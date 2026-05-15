@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abelha 🐝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bee">🐝</div>
+
+    <div id="flowers-container"></div>
+
+    <div id="stage-envelope" class="stage active">
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope">
+                <div class="flap"></div>
+               
+            </div>
+            <p class="instruction">Clica no envelope</p>
+        </div>
+    </div>
+
+    <div id="stage-question" class="stage hidden">
+        <h1 class="title">Vais pagar a divida do spiderman este fim de semana? 🕸️</h1>
+        <div class="buttons-container">
+            <button id="btn-yes" onclick="showDateSelection()">Sim</button>
+            <button id="btn-no" onmouseover="moveNoButton()" ontouchstart="moveNoButton(event)">Não</button>
+        </div>
+    </div>
+
+    <div id="stage-date" class="stage hidden">
+        <h1 class="title">Escolhe o dia:</h1>
+        
+        <div class="day-options">
+            <button class="day-btn active-day" onclick="selectDay('Sexta-feira (dia 15)', this)">Sexta, dia 15</button>
+            <button class="day-btn" onclick="selectDay('Sábado (dia 16)', this)">Sábado, dia 16</button>
+            <button class="day-btn" onclick="selectDay('Domingo (dia 17)', this)">Domingo, dia 17</button>
+        </div>
+        
+        <h1 class="title">A que horas? </h1>
+        
+        <div class="time-options">
+            <button class="time-btn active-time" onclick="selectTime('21:00', this)">21:00</button>
+            <button class="time-btn" onclick="selectTime('21:30', this)">21:30</button>
+            <button class="time-btn" onclick="selectTime('22:00', this)">22:00</button>
+            <button class="time-btn" onclick="selectTime('22:30', this)">22:30</button>
+        </div>
+        
+        <button id="btn-confirm" onclick="confirmAndSend()">Confirmar</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
